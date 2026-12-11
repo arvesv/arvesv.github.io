@@ -53,4 +53,4 @@ Agents can write code. But I want the code to be simple and readable. How can I 
 it does not add to the complexity. Perhaps by creating a rule that says: Don't blindly follow rules 🙂
 
 [^1]: See [intentionalcode.com](https://intentionalcode.com/) and [David Whitney on
-sIntentional Code](https://www.youtube.com/watch?v=8j4fhsLcT4k&t=1427s).
+Intentional Code](https://www.youtube.com/watch?v=8j4fhsLcT4k&t=1427s).

@@ -5,11 +5,7 @@ description: 'Comparing handcrafted code with AI agent-generated code — weighi
 tags: ["AI", "Software Development"]
 ---
 
-<<<<<<< HEAD
 ## Xmas Tree
-=======
-## Xmas tree
->>>>>>> abb5f98ef03a8f36c3b2369e2e05f96a9aea6e39
 
 I bought some [Xmas trees for Raspberry Pi](https://thepihut.com/products/3d-rgb-xmas-tree-for-raspberry-pi) a few years ago, and I unpack and configure them before every Christmas. In previous years, I wrote the software for the tree myself, but this year I let an AI agent do it.
 
@@ -57,4 +53,4 @@ Agents can write code. But I want the code to be simple and readable. How can I 
 it does not add to the complexity. Perhaps by creating a rule that says: Don't blindly follow rules 🙂
 
 [^1]: See [intentionalcode.com](https://intentionalcode.com/) and [David Whitney on
-Intentional Code](https://www.youtube.com/watch?v=8j4fhsLcT4k&t=1427s).
+sIntentional Code](https://www.youtube.com/watch?v=8j4fhsLcT4k&t=1427s).

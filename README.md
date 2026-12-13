@@ -30,6 +30,8 @@ Start the local preview server (requires Hugo Extended):
 hugo server -D
 ```
 
-## License & Copyright
+## License
 
-© Arve Svendsen. All rights reserved. The blog posts and content in `content/` and `static/` may not be republished without permission.
+© Arve Svendsen. Licensed under the [GNU General Public License v2.0](LICENSE) (GPL-2.0-only).
+
+The [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme submodule in `themes/PaperMod` retains its own license (MIT).

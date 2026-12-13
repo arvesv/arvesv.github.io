@@ -6,7 +6,7 @@ enableGitInfo: true
 enableRobotsTXT: true
 
 # The footer prepends "© <current year>" at build time.
-copyright: "Arve Svendsen. All rights reserved"
+copyright: "Arve Svendsen. Licensed under [GPL-2.0](https://github.com/arvesv/arvesv.github.io/blob/master/LICENSE)"
 
 outputFormats:
   llms:

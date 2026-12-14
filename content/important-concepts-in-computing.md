@@ -4,7 +4,7 @@ date: '2026-10-01'
 comments: false
 ShowToc: false
 ShowReadingTime: false
-ShowShareButtons: false
+disableShare: true
 ShowBreadCrumbs: false
 hiddenInHomeList: true
 hiddenInRss: true

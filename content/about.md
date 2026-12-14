@@ -4,7 +4,7 @@ description: "About Arve Svendsen, software developer focused on full-stack deve
 comments: false
 ShowToc: false
 ShowReadingTime: false
-ShowShareButtons: false
+disableShare: true
 ShowBreadCrumbs: false
 hiddenInRss: true
 searchHidden: true

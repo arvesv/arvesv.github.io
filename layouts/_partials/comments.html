@@ -1,49 +1,91 @@
-<div class="comments" style="margin-top: 2.5rem;">
-    <script src="https://giscus.app/client.js"
-        data-repo="arvesv/arvesv.github.io"
-        data-repo-id="R_kgDOQOPAoQ"
-        data-category="General"
-        data-category-id="DIC_kwDOQOPAoc4DGJ44"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="preferred_color_scheme"
-        data-lang="en"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async>
-    </script>
-</div>
+<div class="comments" style="margin-top: 2.5rem;"></div>
 <script>
-    function getGiscusTheme() {
-        const theme = document.querySelector("html").dataset.theme || localStorage.getItem("pref-theme") || "auto";
-        if (theme === "dark") return "dark";
-        if (theme === "light") return "light";
-        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
+    (function () {
+        const container = document.querySelector(".comments");
+        if (!container) return;
 
-    function syncGiscusTheme() {
-        const iframe = document.querySelector("iframe.giscus-frame");
-        if (!iframe) return;
-        iframe.contentWindow.postMessage({
-            giscus: { setConfig: { theme: getGiscusTheme() } }
-        }, "https://giscus.app");
-    }
+        const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-    // Sync theme on initial load once Giscus frame is ready
-    window.addEventListener("message", function (event) {
-        if (event.origin !== "https://giscus.app") return;
-        if (typeof event.data !== "object" || !event.data.giscus) return;
-        syncGiscusTheme();
-    });
+        function getStoredTheme() {
+            try {
+                return localStorage.getItem("pref-theme");
+            } catch (e) {
+                return null;
+            }
+        }
 
-    // Sync theme whenever user clicks the PaperMod theme toggle button
-    const themeToggle = document.getElementById("theme-toggle");
-    if (themeToggle) {
-        themeToggle.addEventListener("click", function () {
-            setTimeout(syncGiscusTheme, 150);
+        function getGiscusTheme() {
+            const theme = document.documentElement.dataset.theme || getStoredTheme() || "auto";
+            if (theme === "dark") return "dark";
+            if (theme === "light") return "light";
+            return colorSchemeQuery.matches ? "dark" : "light";
+        }
+
+        const initialTheme = getGiscusTheme();
+        let giscusReady = false;
+        let lastSyncedTheme = initialTheme;
+
+        const script = document.createElement("script");
+        script.src = "https://giscus.app/client.js";
+        script.dataset.repo = "arvesv/arvesv.github.io";
+        script.dataset.repoId = "R_kgDOQOPAoQ";
+        script.dataset.category = "General";
+        script.dataset.categoryId = "DIC_kwDOQOPAoc4DGJ44";
+        script.dataset.mapping = "pathname";
+        script.dataset.strict = "0";
+        script.dataset.reactionsEnabled = "1";
+        script.dataset.emitMetadata = "0";
+        script.dataset.inputPosition = "bottom";
+        script.dataset.theme = initialTheme;
+        script.dataset.lang = "en";
+        script.dataset.loading = "lazy";
+        script.crossOrigin = "anonymous";
+        script.async = true;
+        container.appendChild(script);
+
+        function syncGiscusTheme() {
+            const theme = getGiscusTheme();
+            const iframe = document.querySelector("iframe.giscus-frame");
+            if (!iframe || theme === lastSyncedTheme) return;
+
+            if (giscusReady && iframe.contentWindow) {
+                iframe.contentWindow.postMessage({
+                    giscus: { setConfig: { theme: theme } }
+                }, "https://giscus.app");
+                lastSyncedTheme = theme;
+                return;
+            }
+
+            try {
+                const url = new URL(iframe.src);
+                if (url.searchParams.get("theme") !== theme) {
+                    url.searchParams.set("theme", theme);
+                    iframe.src = url.toString();
+                }
+                lastSyncedTheme = theme;
+            } catch (e) { }
+        }
+
+        window.addEventListener("message", function (event) {
+            if (event.origin !== "https://giscus.app") return;
+            if (!event.data || typeof event.data !== "object" || !event.data.giscus) return;
+            giscusReady = true;
+            syncGiscusTheme();
         });
-    }
+
+        const observer = new MutationObserver(syncGiscusTheme);
+        observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"]
+        });
+
+        if (typeof colorSchemeQuery.addEventListener === "function") {
+            colorSchemeQuery.addEventListener("change", function (event) {
+                if (!getStoredTheme()) {
+                    document.documentElement.dataset.theme = event.matches ? "dark" : "light";
+                }
+                syncGiscusTheme();
+            });
+        }
+    })();
 </script>

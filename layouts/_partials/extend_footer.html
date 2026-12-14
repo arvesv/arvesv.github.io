@@ -2,12 +2,12 @@
 <div id="cookie-banner" class="cookie-banner" role="dialog" aria-modal="true" aria-live="polite"
     aria-label="Cookie consent" hidden>
     <p class="cookie-banner__text">
-        This website is a personal learning project. Understanding how visitors interact
-        with the site is one of its primary objectives. By using the site, you agree that
-        analytics data may be collected for this purpose.
-        <a href="{{ "about/#privacy" | relURL }}">Privacy and analytics details</a>
+        This website is a personal learning project and uses EU-hosted PostHog analytics
+        to see which posts are read. You can accept or decline analytics cookies.
+        <a href="{{ " about/#privacy" | relURL }}">Privacy and analytics details</a>
     </p>
     <div class="cookie-banner__actions">
+        <button id="cookie-decline" type="button" class="cookie-btn cookie-btn--secondary">Decline</button>
         <button id="cookie-accept" type="button" class="cookie-btn cookie-btn--primary">Accept</button>
     </div>
 </div>
@@ -164,10 +164,12 @@
         function showBanner(forceModal) {
             var isAboutPage = window.location.pathname.indexOf('/about') !== -1;
             if (!forceModal && isAboutPage) {
+                banner.setAttribute('aria-modal', 'false');
                 banner.classList.add('cookie-banner--bottom');
                 banner.hidden = false;
                 if (backdrop) backdrop.hidden = true;
             } else {
+                banner.setAttribute('aria-modal', 'true');
                 banner.classList.remove('cookie-banner--bottom');
                 banner.hidden = false;
                 if (backdrop) backdrop.hidden = false;
@@ -208,6 +210,17 @@
         }
 
         banner.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                var stored = null;
+                try {
+                    stored = localStorage.getItem(STORAGE_KEY);
+                } catch (err) { }
+                if (stored) {
+                    hideBanner();
+                    e.preventDefault();
+                }
+                return;
+            }
             if (e.key === 'Tab') {
                 var focusables = banner.querySelectorAll('a, button');
                 if (focusables.length === 0) return;

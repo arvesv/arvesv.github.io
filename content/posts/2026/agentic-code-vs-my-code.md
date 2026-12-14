@@ -16,8 +16,10 @@ I bought some [Xmas trees for Raspberry Pi](https://thepihut.com/products/3d-rgb
 
 There were significant differences in the resulting code, similar to what I observed when I first asked an agent to optimize a PowerShell script:
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">But the resulting code is 6x more lines of code. Objectively better by many metrics, but it lacks the clarity of the old code.</p>&mdash; Arve Svendsen (@arvesv) <a href="https://x.com/arvesv/status/1973005881957851598?ref_src=twsrc%5Etfw">September 30, 2025</a></blockquote>
-<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+<blockquote class="x-quote">
+  <p lang="en" dir="ltr">But the resulting code is 6x more lines of code. Objectively better by many metrics, but it lacks the clarity of the old code.</p>
+  <footer>&mdash; Arve Svendsen (@arvesv), <a href="https://x.com/arvesv/status/1973005881957851598" target="_blank" rel="noopener noreferrer">September 30, 2025 on X</a></footer>
+</blockquote>
 
 ## My Code
 

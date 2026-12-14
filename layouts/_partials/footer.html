@@ -33,7 +33,7 @@
         <a href="https://github.com/arvesv/arvesv.github.io/commit/{{ $commit }}" rel="noopener" target="_blank">{{ $shortCommit }}</a>
         {{- print " · " -}}
         {{- end -}}
-        Deployed {{ now.UTC.Format "2006-01-02 15:04 UTC" }}
+        Deployed <time id="deploy-time" datetime="{{ now.UTC.Format "2006-01-02T15:04:05Z" }}" title="{{ now.UTC.Format "2006-01-02 15:04 UTC" }}">{{ now.UTC.Format "2006-01-02 15:04 UTC" }}</time>
     </span>
     {{- print " · "}}
     <span>
@@ -56,6 +56,24 @@
         <a href="https://workers.cloudflare.com/" rel="noopener" target="_blank">Cloudflare Workers</a>
     </span>
 </footer>
+<script>
+    (function () {
+        const el = document.getElementById("deploy-time");
+        if (!el || !el.dateTime) return;
+        const d = new Date(el.dateTime);
+        if (Number.isNaN(d.getTime())) return;
+        try {
+            el.textContent = new Intl.DateTimeFormat(undefined, {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZoneName: "short"
+            }).format(d);
+        } catch (e) { }
+    })();
+</script>
 {{- end }}
 
 {{- if (not site.Params.disableScrollToTop) }}

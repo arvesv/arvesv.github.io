@@ -1,6 +1,6 @@
 name = "arvesv-page-counter"
 main = "worker.js"
-compatibility_date = "2025-11-01"
+compatibility_date = "2026-12-14"
 
 routes = [
   { pattern = "www.arvesv.com/api/counter*", zone_name = "arvesv.com" }

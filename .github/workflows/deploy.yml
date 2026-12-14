@@ -31,7 +31,7 @@ jobs:
     env:
       # Pinned for reproducible builds. Bump manually after testing a new release
       # (Dependabot does not update this value).
-      HUGO_VERSION: 0.170.1
+      HUGO_VERSION: 0.172.2
     steps:
       - name: Install Hugo CLI
         run: |

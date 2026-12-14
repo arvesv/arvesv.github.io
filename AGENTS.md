@@ -19,16 +19,16 @@ Personal blog (**Arve's Playground**, `https://www.arvesv.com/`) built with **Hu
 - `content/*.md`: Standalone top-level pages (`about.md`, `archives.md`, `search.md`, `important-concepts-in-computing.md`).
 - `layouts/`: Theme template overrides:
   - `layouts/list.html`: Overrides PaperMod's list layout so post card excerpts prefer explicit `summary` or `description` over auto-generated body summaries.
-  - `layouts/_partials/head.html`: Overrides PaperMod's `<head>` partial to inline the minified stylesheet and avoid a render-blocking CSS request.
+  - `layouts/_partials/templates/stylesheet.html`: Overrides PaperMod's cached stylesheet partial to inline the minified stylesheet and avoid a render-blocking CSS request.
   - `layouts/_partials/footer.html`: Custom footer partial showing the short Git commit SHA, UTC deploy timestamp, and cookie settings link.
   - `layouts/_partials/extend_footer.html`: GDPR cookie consent banner controlling PostHog analytics initialization.
   - `layouts/_partials/extend_head.html`: Injects custom `<head>` scripts (PostHog analytics, gated on cookie consent).
   - `layouts/_partials/home_info.html`: Custom PaperMod home intro card with the Cloudflare D1 page-view counter (`/api/counter`).
   - `layouts/_partials/comments.html`: Giscus comments widget with automatic light/dark theme syncing for PaperMod.
-- `assets/css/extended/custom.css`: Custom PaperMod CSS extensions (bundled and inlined via `layouts/_partials/head.html`), including distinct summary styling for `.post-single .post-description`.
+- `assets/css/extended/custom.css`: Custom PaperMod CSS extensions (bundled and inlined via `layouts/_partials/templates/stylesheet.html`), including distinct summary styling for `.post-single .post-description`.
 - `cloudflare/`: Cloudflare Worker (`worker.js`), `wrangler.toml`, D1 database schema (`schema.sql`), and deployment guide (`README.md`) for `/api/counter`.
 - `static/`: Static assets served at the site root (`images/`, favicons, `CNAME`).
-- `.github/workflows/deploy.yml`: GitHub Actions workflow that installs the latest Hugo Extended release, builds with `hugo --gc --minify`, and deploys to GitHub Pages.
+- `.github/workflows/deploy.yml`: GitHub Actions workflow that installs the pinned Hugo Extended release (`HUGO_VERSION`), builds with `hugo --gc --minify`, and deploys to GitHub Pages.
 
 ## Content & Authoring Conventions
 
@@ -60,7 +60,7 @@ Personal blog (**Arve's Playground**, `https://www.arvesv.com/`) built with **Hu
    - Place images in `static/images/` and reference them with root-relative paths (e.g., `![Alt text](/images/example.jpg)`).
 
 5. **GitHub Actions Security**:
-   - Pin third-party GitHub Actions in `.github/workflows/` to full commit SHAs with a trailing version comment (e.g., `uses: actions/checkout@<sha>  # v7.0.1`).
+   - Reference third-party GitHub Actions in `.github/workflows/deploy.yml` by full semver tag and keep `.github/workflows/actions.lock` in sync via `gh actions-lock`.
 
 ## Local Development & Verification
 
